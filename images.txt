@@ -1,4 +1,2 @@
 # One source image per line. Tags are optional (defaults to latest).
 nginx:1.28.0
-ubuntu:22.04
-python:3.9-slim
