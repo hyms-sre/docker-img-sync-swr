@@ -55,16 +55,18 @@ while IFS= read -r line || [[ -n "$line" ]]; do
 
   if docker manifest inspect "$target" >/dev/null 2>&1; then
     printf 'Already present, skipping: %s\n' "$target"
-    continue
+  else
+    source="${image}"
+    if [[ "$last_component" != *:* ]]; then
+      source="${image}:latest"
+    fi
+
+    printf 'Syncing %s -> %s\n' "$source" "$target"
+    docker pull "$source"
+    docker tag "$source" "$target"
+    docker push "$target"
   fi
 
-  source="${image}"
-  if [[ "$last_component" != *:* ]]; then
-    source="${image}:latest"
-  fi
-
-  printf 'Syncing %s -> %s\n' "$source" "$target"
-  docker pull "$source"
-  docker tag "$source" "$target"
-  docker push "$target"
+  printf 'Setting SWR repository public: %s/%s\n' "$SWR_ORGANIZATION" "$repository"
+  python ./set_repo_public.py "$SWR_ORGANIZATION" "$repository"
 done < images.txt
