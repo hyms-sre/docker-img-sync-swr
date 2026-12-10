@@ -1,0 +1,24 @@
+name: Sync Docker images to Huawei Cloud SWR
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - images.txt
+      - sync.sh
+      - .github/workflows/sync.yml
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Sync images to SWR
+        env:
+          SWR_REGION: ${{ secrets.SWR_REGION }}
+          SWR_AK: ${{ secrets.SWR_AK }}
+          SWR_SK: ${{ secrets.SWR_SK }}
+          SWR_ORGANIZATION: ${{ secrets.SWR_ORGANIZATION }}
+        run: bash ./sync.sh
