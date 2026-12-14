@@ -3,3 +3,5 @@ nginx:1.28.0
 mysql:8.0.36-debian
 wbitt/network-multitool:3.24
 nacos/nacos-server:v2.5.5
+redis
+mysql:5.6
