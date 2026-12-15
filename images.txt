@@ -5,3 +5,4 @@ wbitt/network-multitool:3.24
 nacos/nacos-server:v2.5.5
 redis
 mysql:5.6
+flink:1.18.1
