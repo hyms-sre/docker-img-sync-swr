@@ -65,8 +65,8 @@ while IFS= read -r line || [[ -n "$line" ]]; do
     docker pull "$source"
     docker tag "$source" "$target"
     docker push "$target"
-  fi
 
-  printf 'Setting SWR repository public: %s/%s\n' "$SWR_ORGANIZATION" "$repository"
-  python ./set_repo_public.py "$SWR_ORGANIZATION" "$repository"
+    printf 'Setting SWR repository public: %s/%s\n' "$SWR_ORGANIZATION" "$repository"
+    python ./set_repo_public.py "$SWR_ORGANIZATION" "$repository"
+  fi
 done < images.txt

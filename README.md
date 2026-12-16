@@ -16,7 +16,7 @@ GitHub Actions（提交触发，或手动运行）
 
 - 提交 `images.txt`、`sync.sh`、`set_repo_public.py`、`requirements.txt` 或工作流文件的变更会自动触发同步。
 - 也可以在仓库的 **Actions** 页面，选择 **Sync Docker images to Huawei Cloud SWR**，点击 **Run workflow** 手动运行。
-- SWR 中已存在同名目标镜像和 tag 时会跳过推送，但仍会调用 SWR API 将仓库设为公开。要强制更新镜像内容，先在 SWR 控制台删除对应 tag，再运行工作流。
+- SWR 中已存在同名目标镜像和 tag 时会跳过推送，也不会再次调用 SWR API 修改仓库属性，避免刷新已有镜像仓库的更新时间。只有新镜像推送成功后才会将仓库设为公开。要强制更新镜像内容，先在 SWR 控制台删除对应 tag，再运行工作流。
 - 当前仅支持无需登录的公开源镜像；不支持 digest 引用（`@sha256:...`）。
 
 ## 第一步：准备华为云 SWR
