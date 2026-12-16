@@ -7,3 +7,4 @@ redis
 mysql:5.6
 flink:1.18.1
 emqx/emqx:5.8.8
+eclipse-mosquitto:2.0
