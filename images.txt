@@ -9,3 +9,5 @@ flink:1.18.1
 emqx/emqx:5.8.8
 eclipse-mosquitto:2.0
 apache/kafka:3.9.2
+kindest/node:v1.32.3
+busybox:latest
