@@ -14,3 +14,4 @@ busybox:latest
 emqx/emqx:4.4.14
 ghcr.io/benc-uk/kubeview:2.2.2
 ghcr.io/benc-uk/kubeview:0.1.31
+ghcr.io/benc-uk/kubeview:2.0.0
