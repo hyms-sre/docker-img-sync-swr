@@ -11,3 +11,4 @@ eclipse-mosquitto:2.0
 apache/kafka:3.9.2
 kindest/node:v1.32.3
 busybox:latest
+emqx/emqx:4.4.14
