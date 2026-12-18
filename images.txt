@@ -13,3 +13,4 @@ kindest/node:v1.32.3
 busybox:latest
 emqx/emqx:4.4.14
 ghcr.io/benc-uk/kubeview:2.2.2
+ghcr.io/benc-uk/kubeview:0.1.31
