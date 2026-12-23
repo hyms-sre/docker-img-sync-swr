@@ -15,3 +15,8 @@ emqx/emqx:4.4.14
 ghcr.io/benc-uk/kubeview:2.2.2
 ghcr.io/benc-uk/kubeview:0.1.31
 ghcr.io/benc-uk/kubeview:2.0.0
+# nacos镜像
+nacos/nacos-peer-finder-plugin:1.1
+nacos/nacos-server:v2.3.0
+bitnami/mongodb:8.0.13-debian-12-r0
+mysql:5.7.27
